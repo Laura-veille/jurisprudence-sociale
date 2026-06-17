@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jurisprudence Sociale — Cour de cassation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap');
+
+  :root {
+    --noir: #0f0f0f;
+    --encre: #1a1a2e;
+    --rouge: #c0392b;
+    --rouge-pale: #f9eae8;
+    --gris-clair: #f5f5f0;
+    --gris-moyen: #e0e0d8;
+    --gris-texte: #6b6b6b;
+    --blanc: #ffffff;
+    --or: #b8963e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--gris-clair);
+    color: var(--noir);
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--encre);
+    color: var(--blanc);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--rouge);
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .logo-titre {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--blanc);
+  }
+
+  .logo-sous {
+    font-size: 0.72rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .header-badge {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--or);
+    border: 1px solid var(--or);
+    padding: 4px 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--encre);
+    color: var(--blanc);
+    padding: 64px 32px 48px;
+    text-align: center;
+  }
+
+  .hero-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 16px;
+  }
+
+  .hero-titre {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.6);
+    max-width: 520px;
+    margin: 0 auto;
+    font-weight: 300;
+  }
+
+  /* FILTRES */
+  .filtres {
+    background: var(--blanc);
+    border-bottom: 1px solid var(--gris-moyen);
+    padding: 16px 32px;
+  }
+
+  .filtres-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .filtre-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gris-texte);
+    margin-right: 4px;
+  }
+
+  .filtre-btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 6px 14px;
+    border: 1px solid var(--gris-moyen);
+    background: var(--gris-clair);
+    color: var(--noir);
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.02em;
+  }
+
+  .filtre-btn:hover, .filtre-btn.actif {
+    background: var(--encre);
+    color: var(--blanc);
+    border-color: var(--encre);
+  }
+
+  /* CONTENU PRINCIPAL */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 32px;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 40px;
+  }
+
+  /* LISTE ARRÊTS */
+  .arrets-liste {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .arret-card {
+    background: var(--blanc);
+    border: 1px solid var(--gris-moyen);
+    padding: 28px 32px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-left: 4px solid transparent;
+    position: relative;
+  }
+
+  .arret-card:hover {
+    border-left-color: var(--rouge);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transform: translateX(2px);
+  }
+
+  .arret-card.ouvert {
+    border-left-color: var(--rouge);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+
+  .arret-meta {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .arret-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--gris-texte);
+    letter-spacing: 0.05em;
+  }
+
+  .arret-numero {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--rouge);
+    background: var(--rouge-pale);
+    padding: 2px 8px;
+  }
+
+  .arret-matiere {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gris-texte);
+    background: var(--gris-clair);
+    padding: 2px 8px;
+  }
+
+  .arret-titre {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--encre);
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+
+  .arret-resume {
+    font-size: 0.875rem;
+    color: var(--gris-texte);
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .arret-toggle {
+    position: absolute;
+    top: 28px;
+    right: 28px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gris-texte);
+    font-size: 1.2rem;
+    transition: transform 0.2s;
+  }
+
+  .arret-card.ouvert .arret-toggle {
+    transform: rotate(45deg);
+    color: var(--rouge);
+  }
+
+  /* CONTENU DÉVELOPPÉ */
+  .arret-contenu {
+    display: none;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--gris-moyen);
+  }
+
+  .arret-card.ouvert .arret-contenu {
+    display: block;
+  }
+
+  .arret-card.ouvert .arret-resume {
+    display: none;
+  }
+
+  .bloc {
+    margin-bottom: 16px;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--noir);
+  }
+
+  .bloc p {
+    margin-bottom: 10px;
+    padding-left: 16px;
+    border-left: 2px solid var(--gris-moyen);
+  }
+
+  .bloc-solution {
+    background: var(--rouge-pale);
+    padding: 20px 24px;
+    margin-top: 20px;
+    border-left: 3px solid var(--rouge);
+  }
+
+  .bloc-solution-titre {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--rouge);
+    margin-bottom: 12px;
+  }
+
+  .bloc-solution ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .bloc-solution ul li {
+    font-size: 0.875rem;
+    line-height: 1.65;
+    padding-left: 18px;
+    position: relative;
+    margin-bottom: 8px;
+    color: var(--noir);
+  }
+
+  .bloc-solution ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--rouge);
+    font-weight: 700;
+  }
+
+  .arret-sens {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 4px 12px;
+    margin-top: 16px;
+  }
+
+  .sens-cassation { background: var(--rouge); color: var(--blanc); }
+  .sens-rejet { background: var(--encre); color: var(--blanc); }
+
+  /* SIDEBAR */
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .sidebar-bloc {
+    background: var(--blanc);
+    border: 1px solid var(--gris-moyen);
+    padding: 24px;
+  }
+
+  .sidebar-titre {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--encre);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--encre);
+  }
+
+  .sidebar-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--gris-moyen);
+    font-size: 0.83rem;
+  }
+
+  .sidebar-stat:last-child { border-bottom: none; }
+  .sidebar-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--rouge);
+  }
+
+  .matieres-liste {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .matiere-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    cursor: pointer;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--gris-moyen);
+    transition: color 0.15s;
+  }
+
+  .matiere-item:hover { color: var(--rouge); }
+  .matiere-count {
+    font-size: 0.72rem;
+    background: var(--gris-clair);
+    padding: 2px 8px;
+    color: var(--gris-texte);
+  }
+
+  .api-bloc {
+    background: var(--encre);
+    color: var(--blanc);
+    padding: 24px;
+  }
+
+  .api-titre {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--or);
+    margin-bottom: 12px;
+  }
+
+  .api-desc {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .api-input {
+    width: 100%;
+    padding: 10px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--blanc);
+    margin-bottom: 10px;
+    outline: none;
+  }
+
+  .api-input::placeholder { color: rgba(255,255,255,0.35); }
+
+  .api-btn {
+    width: 100%;
+    padding: 10px;
+    background: var(--rouge);
+    color: var(--blanc);
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .api-btn:hover { background: #a93226; }
+
+  /* FOOTER */
+  footer {
+    background: var(--encre);
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    padding: 32px;
+    font-size: 0.78rem;
+    margin-top: 60px;
+    border-top: 3px solid var(--rouge);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .main { grid-template-columns: 1fr; padding: 24px 16px; }
+    .hero { padding: 40px 16px 32px; }
+    .filtres { padding: 12px 16px; }
+    .header-inner { padding: 14px 16px; }
+    .arret-card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-titre">Jurisprudence Sociale</span>
+      <span class="logo-sous">Cour de cassation · Chambre sociale</span>
+    </div>
+    <span class="header-badge">Publié au Bulletin</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-label">Veille jurisprudentielle</div>
+  <h1 class="hero-titre">Les arrêts qui font le droit social</h1>
+  <p class="hero-desc">Chaque décision présentée dans un format clair et structuré : faits, procédure, solution de la Cour.</p>
+</div>
+
+<div class="filtres">
+  <div class="filtres-inner">
+    <span class="filtre-label">Matière :</span>
+    <button class="filtre-btn actif" onclick="filtrer('tous', this)">Tous</button>
+    <button class="filtre-btn" onclick="filtrer('contrat', this)">Contrat de travail</button>
+    <button class="filtre-btn" onclick="filtrer('rupture', this)">Rupture</button>
+    <button class="filtre-btn" onclick="filtrer('representation', this)">Représentation du personnel</button>
+    <button class="filtre-btn" onclick="filtrer('collectif', this)">Droit collectif</button>
+    <button class="filtre-btn" onclick="filtrer('sante', this)">Santé &amp; sécurité</button>
+  </div>
+</div>
+
+<div class="main">
+  <div class="arrets-liste" id="listeArrets">
+
+    <!-- ARRÊT 1 -->
+    <div class="arret-card" onclick="toggleArret(this)" data-matiere="contrat">
+      <div class="arret-toggle">+</div>
+      <div class="arret-meta">
+        <span class="arret-date">Cass. soc. · 28 mai 2026</span>
+        <span class="arret-numero">n° 24-22.754</span>
+        <span class="arret-matiere">Contrat de travail</span>
+      </div>
+      <div class="arret-titre">Harcèlement sexuel : les propos à connotation sexiste subis dans l'environnement de travail caractérisent le harcèlement, même sans être directement visé</div>
+      <div class="arret-resume">Une salariée peut se prévaloir d'une situation de harcèlement sexuel lorsqu'elle est régulièrement exposée à des propos à connotation sexuelle ou sexiste dans son environnement de travail, peu important qu'elle n'en soit pas la destinataire directe.</div>
+      <div class="arret-contenu">
+        <div class="bloc">
+          <p>Une salariée dénonce depuis plusieurs années les propos à connotation sexuelle tenus de manière répétée par son supérieur hiérarchique à l'égard de plusieurs salariées de l'établissement et, malgré une mise à pied de ce dernier, signale la poursuite de ces agissements à l'encontre d'autres collègues.</p>
+          <p>Licenciée pour faute grave, la salariée saisit la juridiction prud'homale afin d'obtenir la reconnaissance d'un harcèlement sexuel et la nullité de son licenciement.</p>
+          <p>La cour d'appel de Rouen rejette ses demandes au motif que les attestations produites ne permettaient pas d'établir l'existence de faits précis de harcèlement sexuel commis directement à l'encontre de la salariée elle-même.</p>
+          <p>La salariée se pourvoit en cassation en soutenant qu'elle pouvait se prévaloir d'une situation de harcèlement sexuel bien qu'elle n'en ait pas été la destinataire directe.</p>
+        </div>
+        <div class="bloc-solution">
+          <div class="bloc-solution-titre">La Cour de cassation casse l'arrêt d'appel — Elle juge que</div>
+          <ul>
+            <li>Des propos à connotation sexuelle ou sexiste adressés à plusieurs salariés, ou des comportements de même nature adoptés devant eux, sont susceptibles d'être subis par chacun des salariés exposés à cette situation, peu important qu'ils n'en soient pas la cible directe</li>
+            <li>Les propos tenus régulièrement par le supérieur hiérarchique devant la salariée et ses collègues suffisaient à caractériser des éléments permettant de présumer un harcèlement sexuel, la salariée étant contrainte de travailler dans un environnement marqué par des propos et comportements répétés créant une atmosphère humiliante et dégradante</li>
+          </ul>
+        </div>
+        <span class="arret-sens sens-cassation">Cassation</span>
+      </div>
+    </div>
+
+    <!-- ARRÊT 2 -->
+    <div class="arret-card" onclick="toggleArret(this)" data-matiere="rupture">
+      <div class="arret-toggle">+</div>
+      <div class="arret-meta">
+        <span class="arret-date">Cass. soc. · 13 mai 2026</span>
+        <span class="arret-numero">n° 25-10.127</span>
+        <span class="arret-matiere">Rupture</span>
+      </div>
+      <div class="arret-titre">Requalification en CDI : les indemnités se calculent sur le salaire reconstitué, et non sur les honoraires perçus</div>
+      <div class="arret-resume">La requalification d'une prestation de services en contrat de travail replace le travailleur dans la situation d'un salarié recruté dès l'origine en CDI, sans remettre en cause les sommes perçues en qualité de prestataire destinées à compenser l'absence de statut salarial.</div>
+      <div class="arret-contenu">
+        <div class="bloc">
+          <p>Un salarié exécute plusieurs contrats de prestation de services pour une société, percevant des honoraires environ deux fois supérieurs au salaire qu'il aurait perçu en qualité de salarié (6 787 euros contre 3 884 euros).</p>
+          <p>Après la rupture de la relation contractuelle, il saisit la juridiction prud'homale afin d'obtenir la requalification de la relation en CDI ainsi que diverses indemnités.</p>
+          <p>Les juges du fond prononcent la requalification et rejettent la demande reconventionnelle de l'employeur tendant à la restitution de l'écart entre les honoraires versés et le salaire théorique reconstitué.</p>
+          <p>Le salarié se pourvoit en cassation en soutenant que les indemnités devaient être calculées sur la base des honoraires réellement perçus. L'employeur forme un pourvoi incident pour obtenir la restitution des sommes versées en excédent.</p>
+        </div>
+        <div class="bloc-solution">
+          <div class="bloc-solution-titre">La Cour de cassation rejette les deux pourvois — Elle juge que</div>
+          <ul>
+            <li>La requalification a pour effet de replacer le prestataire dans la situation qui aurait été la sienne s'il avait été recruté dès l'origine dans le cadre d'un CDI, de sorte que les rappels de salaire et indemnités de rupture sont calculés sur le salaire reconstitué conformément aux articles L. 1221-1, L. 1234-1, L. 1234-5 et L. 8223-1 du Code du travail</li>
+            <li>Les sommes versées en qualité de prestataire, destinées à compenser l'assumption des charges sociales, l'absence de revenu pendant les congés et l'absence d'indemnisation de la rupture, lui restent définitivement acquises nonobstant la requalification</li>
+          </ul>
+        </div>
+        <span class="arret-sens sens-rejet">Rejet</span>
+      </div>
+    </div>
+
+    <!-- ARRÊT 3 -->
+    <div class="arret-card" onclick="toggleArret(this)" data-matiere="representation">
+      <div class="arret-toggle">+</div>
+      <div class="arret-meta">
+        <span class="arret-date">Cass. soc. · 28 mai 2026</span>
+        <span class="arret-numero">n° 24-22.914</span>
+        <span class="arret-matiere">Représentation du personnel</span>
+      </div>
+      <div class="arret-titre">CSSCT et représentants de proximité : inamovibilité en cours de mandat, sauf causes limitatives légales</div>
+      <div class="arret-resume">Le CSE ne peut procéder au remplacement des membres d'une CSSCT ou d'un représentant de proximité avant le terme du mandat des membres élus, sauf dans les cas limitativement énumérés par l'article L. 2314-33 du Code du travail.</div>
+      <div class="arret-contenu">
+        <div class="bloc">
+          <p>Au sein de la société EDF, trois membres de CSSCT se désaffilient de la CFE-CGC en janvier 2024. Le CSE procède par résolution majoritaire du 23 mai 2024 au remplacement de ces trois membres ainsi qu'au remplacement d'un représentant de proximité.</p>
+          <p>La société EDF saisit le tribunal judiciaire d'une demande d'annulation de ces nouvelles désignations en soutenant que le CSE ne pouvait procéder à ces remplacements avant le terme du mandat des membres élus.</p>
+          <p>Le tribunal judiciaire annule les délibérations au motif que ni le mandat des membres élus n'avait pris fin, ni les membres remplacés n'avaient démissionné ou perdu leur qualité de membre.</p>
+          <p>Le CSE se pourvoit en cassation en soutenant que la désaffiliation syndicale justifiait ces remplacements et que les articles L. 2315-39 et L. 2313-7 n'interdisent pas le remplacement en cours de mandat.</p>
+        </div>
+        <div class="bloc-solution">
+          <div class="bloc-solution-titre">La Cour de cassation rejette le pourvoi — Elle juge que</div>
+          <ul>
+            <li>Sauf dans les cas limitativement énumérés par l'article L. 2314-33 du Code du travail (décès, démission, rupture du contrat ou perte des conditions d'éligibilité), le CSE ne peut procéder au remplacement des membres d'une CSSCT avant le terme du mandat des membres élus, et aucun accord d'entreprise ne peut déroger à cette règle d'ordre public</li>
+            <li>La désaffiliation syndicale ne figure pas parmi ces causes limitatives et ne saurait donc justifier un remplacement en cours de mandat</li>
+            <li>Le même principe s'applique aux représentants de proximité désignés en application de l'article L. 2313-7 du Code du travail</li>
+          </ul>
+        </div>
+        <span class="arret-sens sens-rejet">Rejet</span>
+      </div>
+    </div>
+
+    <!-- ARRÊT 4 -->
+    <div class="arret-card" onclick="toggleArret(this)" data-matiere="collectif">
+      <div class="arret-toggle">+</div>
+      <div class="arret-meta">
+        <span class="arret-date">Cass. soc. · 3 juin 2026</span>
+        <span class="arret-numero">n° 24-16.837</span>
+        <span class="arret-matiere">Droit collectif</span>
+      </div>
+      <div class="arret-titre">Action syndicale : le non-respect d'un engagement unilatéral portant sur une catégorie de salariés porte atteinte à l'intérêt collectif de la profession</div>
+      <div class="arret-resume">Un syndicat peut obtenir réparation lorsque l'employeur méconnaît un engagement unilatéral au profit d'une catégorie de salariés, ce manquement portant atteinte à l'intérêt collectif de la profession.</div>
+      <div class="arret-contenu">
+        <div class="bloc">
+          <p>Lors d'une réunion du CSE du 29 novembre 2016, la société DHL International Express France s'est engagée unilatéralement à ne pas augmenter la proportion de livraisons déléguées à la sous-traitance et à remplacer les démarcheurs livreurs quittant l'entreprise par d'autres démarcheurs livreurs.</p>
+          <p>Estimant ces engagements trahis, le syndicat CGT saisit le tribunal judiciaire afin qu'il soit ordonné à la société d'informer les salariés à temps partiel de tout poste vacant avant de le pourvoir par la sous-traitance et d'obtenir des dommages et intérêts.</p>
+          <p>La cour d'appel rejette la demande d'information préalable mais condamne l'employeur à verser 50 000 euros au syndicat en réparation du préjudice porté à l'intérêt collectif de la profession. Chaque partie se pourvoit en cassation.</p>
+        </div>
+        <div class="bloc-solution">
+          <div class="bloc-solution-titre">La Cour de cassation rejette les deux pourvois — Elle juge que</div>
+          <ul>
+            <li>La priorité pour l'attribution d'un emploi prévue par l'article L. 3123-3 du Code du travail ne s'applique pas aux emplois occupés par les salariés d'une autre entreprise telle qu'une entreprise de sous-traitance, et aucune obligation d'information préalable ne pèse sur l'employeur à ce titre</li>
+            <li>Le non-respect d'un engagement unilatéral concernant une catégorie de salariés porte atteinte à l'intérêt collectif de la profession, de sorte que le syndicat est fondé à demander réparation du préjudice ainsi causé en application de l'article L. 2132-3 du Code du travail</li>
+          </ul>
+        </div>
+        <span class="arret-sens sens-rejet">Rejet</span>
+      </div>
+    </div>
+
+    <!-- ARRÊT 5 -->
+    <div class="arret-card" onclick="toggleArret(this)" data-matiere="sante">
+      <div class="arret-toggle">+</div>
+      <div class="arret-meta">
+        <span class="arret-date">Cass. soc. · 13 mai 2026</span>
+        <span class="arret-numero">n° 25-10.127</span>
+        <span class="arret-matiere">Santé &amp; sécurité</span>
+      </div>
+      <div class="arret-titre">Travailleurs intérimaires : le DUERP de l'entreprise utilisatrice, et non celui de l'ETT, doit identifier les risques propres aux postes des intérimaires</div>
+      <div class="arret-resume">Il appartient à l'entreprise utilisatrice d'identifier dans son DUERP les risques inhérents à son activité dans les unités de travail où les intérimaires sont affectés. L'ETT n'a pas à intégrer ces risques dans son propre document unique.</div>
+      <div class="arret-contenu">
+        <div class="bloc">
+          <p>Une fédération syndicale et le CSE de la société Randstad reprochent à cette dernière de ne pas avoir intégré dans son DUERP et dans son Papripact les risques auxquels les intérimaires étaient exposés au sein des entreprises utilisatrices.</p>
+          <p>Les juges du fond font droit à ces demandes et condamnent la société Randstad à mettre à jour son DUERP et son Papripact pour y intégrer les risques propres aux postes des intérimaires.</p>
+          <p>La société Randstad se pourvoit en cassation en soutenant que l'évaluation des risques propres aux postes des intérimaires incombe à l'entreprise utilisatrice.</p>
+        </div>
+        <div class="bloc-solution">
+          <div class="bloc-solution-titre">La Cour de cassation rejette le moyen — Elle juge que</div>
+          <ul>
+            <li>Si la responsabilité de la protection de la santé et de la sécurité des travailleurs temporaires est commune à l'ETT et à l'EU, il incombe au premier chef à l'EU, responsable des conditions d'exécution du travail pendant la durée de la mission (art. L. 1251-21 4° C. trav.), d'identifier dans son propre DUERP les risques inhérents à son activité dans les unités de travail où les intérimaires sont affectés</li>
+            <li>Le DUERP de l'ETT ne couvre que ses salariés permanents ; l'ETT n'avait donc pas à intégrer dans son document unique les risques spécifiques auxquels les intérimaires sont exposés chez les clients</li>
+            <li>L'obligation de suivi des clients les plus accidentogènes prévue par l'accord de branche du 3 mars 2017 constitue une simple obligation d'information du CSE et non une obligation de consultation</li>
+          </ul>
+        </div>
+        <span class="arret-sens sens-rejet">Rejet partiel</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="sidebar-bloc">
+      <div class="sidebar-titre">Statistiques</div>
+      <div class="sidebar-stat">
+        <span>Arrêts publiés</span>
+        <span class="sidebar-stat-num">5</span>
+      </div>
+      <div class="sidebar-stat">
+        <span>Cassations</span>
+        <span class="sidebar-stat-num">1</span>
+      </div>
+      <div class="sidebar-stat">
+        <span>Rejets</span>
+        <span class="sidebar-stat-num">4</span>
+      </div>
+      <div class="sidebar-stat">
+        <span>Dernière mise à jour</span>
+        <span style="font-size:0.78rem; color: var(--gris-texte)">juin 2026</span>
+      </div>
+    </div>
+
+    <div class="sidebar-bloc">
+      <div class="sidebar-titre">Par matière</div>
+      <div class="matieres-liste">
+        <div class="matiere-item" onclick="filtrer('contrat', null)">
+          <span>Contrat de travail</span>
+          <span class="matiere-count">1</span>
+        </div>
+        <div class="matiere-item" onclick="filtrer('rupture', null)">
+          <span>Rupture</span>
+          <span class="matiere-count">1</span>
+        </div>
+        <div class="matiere-item" onclick="filtrer('representation', null)">
+          <span>Représentation du personnel</span>
+          <span class="matiere-count">1</span>
+        </div>
+        <div class="matiere-item" onclick="filtrer('collectif', null)">
+          <span>Droit collectif</span>
+          <span class="matiere-count">1</span>
+        </div>
+        <div class="matiere-item" onclick="filtrer('sante', null)">
+          <span>Santé &amp; sécurité</span>
+          <span class="matiere-count">1</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="api-bloc">
+      <div class="api-titre">Connexion Légifrance API</div>
+      <p class="api-desc">Renseignez votre clé API pour importer automatiquement les nouveaux arrêts publiés au Bulletin.</p>
+      <input class="api-input" type="text" placeholder="Votre clé API client_id" id="apiKey">
+      <input class="api-input" type="text" placeholder="client_secret" id="apiSecret">
+      <button class="api-btn" onclick="connecterAPI()">Connecter Légifrance</button>
+    </div>
+
+  </aside>
+</div>
+
+<footer>
+  <p>Jurisprudence Sociale · Chambre sociale de la Cour de cassation · Arrêts publiés au Bulletin</p>
+  <p style="margin-top:8px;">Les résumés sont rédigés à titre informatif et ne constituent pas une consultation juridique.</p>
+</footer>
+
+<script>
+  function toggleArret(card) {
+    const estOuvert = card.classList.contains('ouvert');
+    // fermer tous
+    document.querySelectorAll('.arret-card').forEach(c => c.classList.remove('ouvert'));
+    // ouvrir si était fermé
+    if (!estOuvert) card.classList.add('ouvert');
+  }
+
+  function filtrer(matiere, btn) {
+    // Gérer les boutons actifs
+    if (btn) {
+      document.querySelectorAll('.filtre-btn').forEach(b => b.classList.remove('actif'));
+      btn.classList.add('actif');
+    }
+    // Filtrer les cartes
+    document.querySelectorAll('.arret-card').forEach(card => {
+      if (matiere === 'tous' || card.dataset.matiere === matiere) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  function connecterAPI() {
+    const key = document.getElementById('apiKey').value;
+    const secret = document.getElementById('apiSecret').value;
+    if (!key || !secret) {
+      alert('Veuillez renseigner votre client_id et client_secret Légifrance.');
+      return;
+    }
+    alert('Connexion en cours... Pour activer l\'import automatique, déployez ce fichier sur un serveur et configurez l\'authentification OAuth2 de Légifrance.');
+  }
+</script>
+
+</body>
+</html>
